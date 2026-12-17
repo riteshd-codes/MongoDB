@@ -1,0 +1,374 @@
+MongoDB Lab Assignment - Output of student_operations.js
+(database: college_db, collection: student)
+
+// 1. Create database and switch to it
+> use college_db
+switched to db college_db
+
+// 2. Create collection named student
+> db.createCollection("student")
+{ ok: 1 }
+
+// 3. Insert 5 student records
+> db.student.insertMany([ ...
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b2347478ef9b9fae807038f'),
+    '1': ObjectId('6b2347478ef9b9fae8070390'),
+    '2': ObjectId('6b2347478ef9b9fae8070391'),
+    '3': ObjectId('6b2347478ef9b9fae8070392'),
+    '4': ObjectId('6b2347478ef9b9fae8070393')
+  }
+}
+
+// 4. Insert 1 more document with an additional field (hobbies)
+> db.student.insertOne({ ...
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b2347478ef9b9fae8070394')
+}
+
+// 5. Display information of all students
+> db.student.find().pretty()
+{
+  _id: ObjectId('6b2347478ef9b9fae807038f'),
+  Student_Id: 1,
+  Name: 'Ritesh Devkant',
+  Address: 'Akurdi, Pune',
+  contact_no: '9876543210',
+  subjects: [
+    'DBMS',
+    'Java',
+    'DSA'
+  ],
+  percentage: 82.5
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070390'),
+  Student_Id: 2,
+  Name: 'Aarti Patil',
+  Address: 'Nigdi, Pune',
+  contact_no: '9823456789',
+  subjects: [
+    'Python',
+    'SEPM',
+    'DBMS'
+  ],
+  percentage: 68
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070391'),
+  Student_Id: 3,
+  Name: 'Sagar Jadhav',
+  Address: 'Chinchwad, Pune',
+  contact_no: '9765432100',
+  subjects: [
+    'Java',
+    'Networking'
+  ],
+  percentage: 74.2
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070392'),
+  Student_Id: 4,
+  Name: 'Neha Kulkarni',
+  Address: 'Wakad, Pune',
+  contact_no: '9890123456',
+  subjects: [
+    'DSA',
+    'Python',
+    'SEPM'
+  ],
+  percentage: 59.8
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070393'),
+  Student_Id: 5,
+  Name: 'Omkar Shinde',
+  Address: 'Pimpri, Pune',
+  contact_no: '9922334455',
+  subjects: [
+    'DBMS',
+    'Web Technology'
+  ],
+  percentage: 71.4
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070394'),
+  Student_Id: 6,
+  Name: 'Priya Deshmukh',
+  Address: 'Hinjewadi, Pune',
+  contact_no: '9988776655',
+  subjects: [
+    'Python',
+    'DBMS',
+    'DSA'
+  ],
+  percentage: 88.6,
+  hobbies: [
+    'Reading',
+    'Chess',
+    'Cricket'
+  ]
+}
+
+// 6. Display students who secured more than 70 percentage
+> db.student.find({ percentage: { $gt: 70 } }).pretty()
+{
+  _id: ObjectId('6b2347478ef9b9fae807038f'),
+  Student_Id: 1,
+  Name: 'Ritesh Devkant',
+  Address: 'Akurdi, Pune',
+  contact_no: '9876543210',
+  subjects: [
+    'DBMS',
+    'Java',
+    'DSA'
+  ],
+  percentage: 82.5
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070391'),
+  Student_Id: 3,
+  Name: 'Sagar Jadhav',
+  Address: 'Chinchwad, Pune',
+  contact_no: '9765432100',
+  subjects: [
+    'Java',
+    'Networking'
+  ],
+  percentage: 74.2
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070393'),
+  Student_Id: 5,
+  Name: 'Omkar Shinde',
+  Address: 'Pimpri, Pune',
+  contact_no: '9922334455',
+  subjects: [
+    'DBMS',
+    'Web Technology'
+  ],
+  percentage: 71.4
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070394'),
+  Student_Id: 6,
+  Name: 'Priya Deshmukh',
+  Address: 'Hinjewadi, Pune',
+  contact_no: '9988776655',
+  subjects: [
+    'Python',
+    'DBMS',
+    'DSA'
+  ],
+  percentage: 88.6,
+  hobbies: [
+    'Reading',
+    'Chess',
+    'Cricket'
+  ]
+}
+
+// 7. Update percentage of the student whose Student_Id is 5
+> db.student.updateOne( ...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+// 8. Check the updated record
+> db.student.findOne({ Student_Id: 5 })
+{
+  _id: ObjectId('6b2347478ef9b9fae8070393'),
+  Student_Id: 5,
+  Name: 'Omkar Shinde',
+  Address: 'Pimpri, Pune',
+  contact_no: '9922334455',
+  subjects: [
+    'DBMS',
+    'Web Technology'
+  ],
+  percentage: 76.9
+}
+
+// 9. Delete the document of one student (Student_Id 4)
+> db.student.deleteOne({ Student_Id: 4 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+// 10. Display all students after deletion
+> db.student.find().pretty()
+{
+  _id: ObjectId('6b2347478ef9b9fae807038f'),
+  Student_Id: 1,
+  Name: 'Ritesh Devkant',
+  Address: 'Akurdi, Pune',
+  contact_no: '9876543210',
+  subjects: [
+    'DBMS',
+    'Java',
+    'DSA'
+  ],
+  percentage: 82.5
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070390'),
+  Student_Id: 2,
+  Name: 'Aarti Patil',
+  Address: 'Nigdi, Pune',
+  contact_no: '9823456789',
+  subjects: [
+    'Python',
+    'SEPM',
+    'DBMS'
+  ],
+  percentage: 68
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070391'),
+  Student_Id: 3,
+  Name: 'Sagar Jadhav',
+  Address: 'Chinchwad, Pune',
+  contact_no: '9765432100',
+  subjects: [
+    'Java',
+    'Networking'
+  ],
+  percentage: 74.2
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070393'),
+  Student_Id: 5,
+  Name: 'Omkar Shinde',
+  Address: 'Pimpri, Pune',
+  contact_no: '9922334455',
+  subjects: [
+    'DBMS',
+    'Web Technology'
+  ],
+  percentage: 76.9
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070394'),
+  Student_Id: 6,
+  Name: 'Priya Deshmukh',
+  Address: 'Hinjewadi, Pune',
+  contact_no: '9988776655',
+  subjects: [
+    'Python',
+    'DBMS',
+    'DSA'
+  ],
+  percentage: 88.6,
+  hobbies: [
+    'Reading',
+    'Chess',
+    'Cricket'
+  ]
+}
+
+// 11. Equivalent of save() using replaceOne with upsert
+// (save() was removed in MongoDB 5.0+, so replaceOne with upsert is used)
+// Student_Id 7 does not exist, so a new document is inserted
+> db.student.replaceOne( ...
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b234747487d84a9017e64e0'),
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 1
+}
+
+// 12. Display final collection
+> db.student.find().pretty()
+{
+  _id: ObjectId('6b2347478ef9b9fae807038f'),
+  Student_Id: 1,
+  Name: 'Ritesh Devkant',
+  Address: 'Akurdi, Pune',
+  contact_no: '9876543210',
+  subjects: [
+    'DBMS',
+    'Java',
+    'DSA'
+  ],
+  percentage: 82.5
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070390'),
+  Student_Id: 2,
+  Name: 'Aarti Patil',
+  Address: 'Nigdi, Pune',
+  contact_no: '9823456789',
+  subjects: [
+    'Python',
+    'SEPM',
+    'DBMS'
+  ],
+  percentage: 68
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070391'),
+  Student_Id: 3,
+  Name: 'Sagar Jadhav',
+  Address: 'Chinchwad, Pune',
+  contact_no: '9765432100',
+  subjects: [
+    'Java',
+    'Networking'
+  ],
+  percentage: 74.2
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070393'),
+  Student_Id: 5,
+  Name: 'Omkar Shinde',
+  Address: 'Pimpri, Pune',
+  contact_no: '9922334455',
+  subjects: [
+    'DBMS',
+    'Web Technology'
+  ],
+  percentage: 76.9
+}
+{
+  _id: ObjectId('6b2347478ef9b9fae8070394'),
+  Student_Id: 6,
+  Name: 'Priya Deshmukh',
+  Address: 'Hinjewadi, Pune',
+  contact_no: '9988776655',
+  subjects: [
+    'Python',
+    'DBMS',
+    'DSA'
+  ],
+  percentage: 88.6,
+  hobbies: [
+    'Reading',
+    'Chess',
+    'Cricket'
+  ]
+}
+{
+  _id: ObjectId('6b234747487d84a9017e64e0'),
+  Student_Id: 7,
+  Name: 'Kiran More',
+  Address: 'Kothrud, Pune',
+  contact_no: '9811122233',
+  subjects: [
+    'Java',
+    'DBMS'
+  ],
+  percentage: 65.5
+}
+
+// 13. Count total documents in the collection
+> db.student.countDocuments()
+6
